@@ -18,8 +18,11 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
-      - name: Generate Android platform files
-        run: flutter create --platforms=android --org com.worldcam --project-name world_cam_ai .
+      - name: Generate Android platform folder without overwriting app source
+        run: |
+          flutter create --platforms=android --org com.worldcam --project-name world_cam_ai /tmp/world_cam_ai
+          cp -R /tmp/world_cam_ai/android ./android
+          sed -i 's/android:label="world_cam_ai"/android:label="World Cam AI"/' android/app/src/main/AndroidManifest.xml
       - name: Install dependencies
         run: flutter pub get
       - name: Analyze
